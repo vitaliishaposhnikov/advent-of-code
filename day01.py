@@ -36,12 +36,19 @@ for line in textTable01:
 
 #nummers = [] / n = 635 / nummers[n] = 1  kommt Fehler, da es keine Liste ist / dict = key:value / key = n / value = 1 - passt!
 
-sort = sorted(nummers.items(), key=lambda x: x[1], reverse=True) # sortieren nach Wert, nicht nach Key
+sort = sorted(nummers.items(), key=lambda x: x[1] , reverse = True) # sortieren nach Wert, nicht nach Key
 
 #Antwort auf AoC
-print(sort[0][0] * sort[1][0] * sort[2][0]) # versucht, ja es funktioniert!
-print(sort[len(sort)-1][0] * sort[len(sort)-2][0] * sort[len(sort)-3][0]) # man braucht -1 um das letzte Element zu bekommen, da len( ) = 1, 2, 3 und die Liste = 0, 1, 2
+print("Antwort: ", sort[0][0] * sort[1][0] * sort[2][0]) # versucht, ja es funktioniert!
+print("Antwort: ", sort[len(sort)-1][0] * sort[len(sort)-2][0] * sort[len(sort)-3][0]) # man braucht -1 um das letzte Element zu bekommen, da len( ) = 1, 2, 3 und die Liste = 0, 1, 2
 
 #AoC Tag 1 / 3 häufigste sowie nicht häufigste Zahlen / dann ... * ... * ... * und fertig:
 # 39288496 / teil 1
 # 102181716 / teil 2
+
+#alternative Lösung mit operator + ittemgetter:
+
+from operator import itemgetter
+sort2 = sorted(nummers.items(), key = itemgetter(1), reverse = True) 
+print("Ant: ", sort2[0][0] * sort2[1][0] * sort2[2][0])
+print("Ant: ", sort2[len(sort2)-1][0] * sort2[len(sort2)-2][0] * sort2[len(sort2)-3][0])
