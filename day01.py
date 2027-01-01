@@ -44,4 +44,4 @@ print(sort[len(sort)-1][0] * sort[len(sort)-2][0] * sort[len(sort)-3][0]) # man 
 
 #AoC Tag 1 / 3 häufigste sowie nicht häufigste Zahlen / dann ... * ... * ... * und fertig:
 # 39288496 / teil 1
-# 22188041 / teil 2
+# 102181716 / teil 2
