@@ -3,41 +3,45 @@
 # 4 Leerzeichen = end
 
 #test py syntax im Vegleich zu LUA und JS
-val = [0, 1, 2]
+testNums = [0, 1, 2]
 
-for _, val in enumerate(val):
+for _, val in enumerate(testNums):
     print(val) #/test completed
 
-# Aufgabe / Task 1
+# Aufgabe / Task 1 ----------------------------------------------------------------
 
-# neue Format lernen UTF-8 = ein standard
-#r = read*
-datai = open("day01.txt", "r", encoding="utf-8")
+# neues Format lernen UTF-8 = ein standard / changed from UTF-16 to UTF-8
 
-textTable01 = datai.read().splitlines()
-#text01 = text01.splitlines() # aus "555\n555\n555" wird ["555", "555", "555"]
+datai = open("day01.txt", "r", encoding="utf-8") 
+# open file / r = read*
 
-datai.close() # wichtig, um Systemressourcen freizugeben, ja :)
+textTable01 = datai.read().splitlines() # Kurzer als noch eine Varriable zu erstellen, da wir die Liste direkt brauchen
+#text01 = text01.splitlines() # aus 111 222 333 wird ["555", "555", "555"]
+#print(textTable01) #läuft!
+
+datai.close() 
+# wichtig, um Systemressourcen freizugeben, ja :)
 
 nummers = {}
 for line in textTable01:
-    n = int(line)
-    if n in nummers:
-        nummers[n] = nummers[n] + 1
-    else:
-        nummers[n] = 1
+    n = int(line) # to nums
+    if not n in nummers:
+        nummers[n] = 1 # wenn nicht es in Tabelle gibt'S, dann auf 1 setzen
+    else: 
+        nummers[n] += 1 # besser als: nummers[n] = nummers[n] + 1 / bei lua gelernt :)
 
-pairs = []
-for n in nummers:
-    pairs.append((nummers[n], n))
-pairs.sort()
+# Problem wie kann man in Python die Tabelle sortieren?
+# t = [3, 1, 2] / t.sort() = [1, 2, 3] / gut aber wie kann man [(2, 635), (7, 245), (6, 153)] sortieren?...
+#sorted() oder nummers.sort() / is sortieren, aber nicht nach Wert, sondern nach Key...
 
-p1 = 1
-for i in range(len(pairs) - 3, len(pairs)):
-    p1 = p1 * pairs[i][1]
-print("Part 1:", p1)
+#nummers = [] / n = 635 / nummers[n] = 1  kommt Fehler, da es keine Liste ist / dict = key:value / key = n / value = 1 - passt!
 
-p2 = 1
-for i in range(3):
-    p2 = p2 * pairs[i][1]
-print("Part 2:", p2)
+sort = sorted(nummers.items(), key=lambda x: x[1], reverse=True) # sortieren nach Wert, nicht nach Key
+
+#Antwort auf AoC
+print(sort[0][0] * sort[1][0] * sort[2][0]) # versucht, ja es funktioniert!
+print(sort[len(sort)-1][0] * sort[len(sort)-2][0] * sort[len(sort)-3][0]) # man braucht -1 um das letzte Element zu bekommen, da len( ) = 1, 2, 3 und die Liste = 0, 1, 2
+
+#AoC Tag 1 / 3 häufigste sowie nicht häufigste Zahlen / dann ... * ... * ... * und fertig:
+# 39288496 / teil 1
+# 22188041 / teil 2
